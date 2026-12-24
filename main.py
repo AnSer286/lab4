@@ -11,3 +11,20 @@ from functools import reduce
 n = 5
 factorial = reduce(lambda x, y: x * y, range(1, n + 1))
 print(factorial)
+
+print("Задание 3")
+
+
+def log_decorator(func):
+    def wrapper(*args, **kwargs):
+        print(f"Вызов функции {func.__name__}")
+        return func(*args, **kwargs)
+    return wrapper
+
+
+@log_decorator
+def greet(name):
+    return f"Привет, {name}!"
+
+
+print(greet("Анна"))
