@@ -28,3 +28,30 @@ def greet(name):
 
 
 print(greet("Анна"))
+
+print("Задание 4")
+import time
+
+
+def memoize(func):
+    cache = {}
+
+    def wrapper(*args):
+        start_time = time.time()
+        if args not in cache:
+            cache[args] = func(*args)
+        end_time = time.time()
+        print(f"Время выполнения {func.__name__}: {end_time - start_time:.3f} сек")
+        return cache[args]
+
+    return wrapper
+
+
+@memoize
+def slow_function(x):
+    time.sleep(1)
+    return x * x
+
+
+print(slow_function(5))
+print(slow_function(5))
